@@ -13,10 +13,13 @@ chmod 755 "$app/Contents/MacOS/voltrus-kiosk"
 
 iconset="$work/AppIcon.iconset"
 mkdir -p "$iconset"
+# 16 and 32 pt (Finder lists, sidebars) use the small variant: bigger plate, no V-cut detail.
 for size in 16 32 128 256 512; do
-  sips -z "$size" "$size" "$root/assets/icon/icon-1024.png" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+  src="$root/assets/icon/icon-1024.png"
+  [ "$size" -le 32 ] && src="$root/assets/icon/icon-small-1024.png"
+  sips -z "$size" "$size" "$src" --out "$iconset/icon_${size}x${size}.png" >/dev/null
   double=$((size * 2))
-  sips -z "$double" "$double" "$root/assets/icon/icon-1024.png" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+  sips -z "$double" "$double" "$src" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
 done
 iconutil -c icns "$iconset" -o "$app/Contents/Resources/AppIcon.icns"
 
